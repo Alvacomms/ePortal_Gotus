@@ -111,3 +111,29 @@ td
 	margin-left:0%;
 }
 }
+.brand {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 70px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+.nav-bar .logo {
+    display: inline-block;
+    text-decoration: none;
+}
+.nav-bar .logo img {
+    height: 70px;
+    vertical-align: middle;
+}
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90px;
+}
+.nav-bar ul {
+    margin: 0 !important;
+    padding: 0;
+}

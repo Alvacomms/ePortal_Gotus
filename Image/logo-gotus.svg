@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 120 120" role="img" aria-label="Búho de Gotus eLearning">
+  <circle cx="60" cy="60" r="59" fill="#ffffff"/>
+  <!-- body and ears -->
+  <path d="M32 34 L36 20 L49 30 Q60 27 71 30 L84 20 L88 34 Q94 48 90 66 Q92 98 60 104 Q28 98 30 66 Q26 48 32 34 Z" fill="#8a5a36"/>
+  <!-- eyes -->
+  <circle cx="47" cy="47" r="14" fill="#f4e3c8"/>
+  <circle cx="73" cy="47" r="14" fill="#f4e3c8"/>
+  <circle cx="48" cy="48" r="7" fill="#22303f"/>
+  <circle cx="72" cy="48" r="7" fill="#22303f"/>
+  <circle cx="50.5" cy="45.5" r="2.2" fill="#ffffff"/>
+  <circle cx="74.5" cy="45.5" r="2.2" fill="#ffffff"/>
+  <path d="M55 57 L65 57 L60 68 Z" fill="#f59e2c"/>
+  <!-- gown -->
+  <path d="M33 68 Q46 71 60 86 Q74 71 87 68 Q96 86 94 103 Q78 116 60 116 Q42 116 26 103 Q24 86 33 68 Z" fill="#22303f"/>
+  <path d="M38 69 L60 88 L82 69 L77 68 L60 80 L43 68 Z" fill="#0087c9"/>
+  <!-- feet -->
+  <path d="M46 113 v5 M51 114 v5 M69 114 v5 M74 113 v5" stroke="#f59e2c" stroke-width="3" stroke-linecap="round"/>
+  <!-- mortarboard and tassel -->
+  <path d="M42 26 Q60 20 78 26 L77 34 Q60 29 43 34 Z" fill="#162029"/>
+  <path d="M60 6 L97 19 L60 32 L23 19 Z" fill="#22303f"/>
+  <path d="M60 19 L90 22 L91 40" fill="none" stroke="#f5b82e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M88 39 h6 l2 10 h-10 Z" fill="#f5b82e"/>
+</svg>

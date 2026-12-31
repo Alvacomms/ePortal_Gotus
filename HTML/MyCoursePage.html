@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>My Course</title>
+		<meta charset="utf-8">
+		<title>My Course - Gotus eLearning</title>
 		<link rel="stylesheet" type="text/css" href="../CSS/HomePage.css">
 		<link rel="stylesheet" type="text/css" href="../CSS/MyCoursePage.css">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -10,7 +11,8 @@
 	<body>		
 		<div class="nav-bar">
 			<a href="HomePage.html" class="logo">
-				<img src="../Image/logoo.png" />
+				<img alt="Gotus eLearning" src="../Image/logo-gotus.svg" />
+				<span class="brand">Gotus eLearning</span>
 			</a>
 			<ul style="margin-top: 3%;">					
 				<li><a href="HomePage.html">Home</a></li>
@@ -26,62 +28,24 @@
 		</div>
 		
 		<div class="page-container">
-			
-			<br>
-			<br>
-			<div class="container">
-				<table>
-					<tr>
-						<td>
-							<div class="video-card">
-								<h2 class="video-card-content">ch1: Introduction</h2>
-								<video width="700" controls>
-									<source src="../Image/introduction.mp4" type="video/mp4">
-									Your browser does not support HTML5 video.
-								</video>
-							</div>
-						</td>
-						<td>
-							<div class="list-card" style="overflow-y: auto;">
-								<h2 style="text-align: center;width: 450px;">Course List</h2>
-
-								<button class="accordion">C#</button>
-								<div class="panel">
-									<a href="#C#_lec1">Introduction</a>
-									<a href="#C#_lec2">Chapter 1</a>
-									<a href="#C#_lec3">Chapter 2</a>
-									<a href="#C#_lec4">Chapter 3</a>
-									<a href="#C#_lec5">Chapter 4</a>
-									<a href="#C#_quiz">Quiz</a>
-								</div>
-
-								<button class="accordion">Java</button>
-								<div class="panel">
-									<a href="#Java_lec1">Introduction</a>
-									<a href="#Java_lec2">Chapter 1</a>
-									<a href="#Java_lec3">Chapter 2</a>
-									<a href="#Java_lec4">Chapter 3</a>
-									<a href="#Java_lec5">Chapter 4</a>
-									<a href="#Java_quiz">Quiz</a>
-								</div>
-
-								<button class="accordion">Nodejs</button>
-								<div class="panel">
-									<a href="#Nodejs_lec1">Introduction</a>
-									<a href="#Nodejs_lec2">Chapter 1</a>
-									<a href="#Nodejs_lec3">Chapter 2</a>
-									<a href="#Nodejs_lec4">Chapter 3</a>
-									<a href="#Nodejs_lec5">Chapter 4</a>
-									<a href="#Nodejs_quiz">Quiz</a>
-								</div>
-								
-							</div>
-						</td>
-					</tr>
-				</table>				
-				
+			<h2 class="course-name" id="course-name"></h2>
+			<div class="course-layout">
+				<div class="video-card">
+					<h3 id="topic-title"></h3>
+					<div id="player"></div>
+					<form id="video-form">
+						<input id="video-url" type="text" placeholder="Pega el enlace de YouTube, Vimeo o MP4" aria-label="Enlace del video">
+						<button type="submit">Agregar video</button>
+						<button type="button" id="video-remove">Quitar</button>
+					</form>
+					<p id="video-message" role="status"></p>
+					<p class="hint">El enlace que agregues aquí se guarda solo en este navegador. Para que lo vean los estudiantes, hay que publicarlo en JS/course-data.js.</p>
+				</div>
+				<div class="list-card">
+					<h3>Temario</h3>
+					<ul id="topic-list"></ul>
+				</div>
 			</div>
-			<br>
 			<br>
 			<br>
 		</div>
@@ -105,20 +69,7 @@
 				<a href="https://twitter.com/?lang=en"><i class="fa fa-twitter" style="color: rgb(0,135,201);"></i>&nbsp;Twitter</a>
 			</div>				
 		</div>
-		<script>
-			var acc = document.getElementsByClassName("accordion");
-			var i;
-			for (i = 0; i < acc.length; i++) {			
-				acc[i].addEventListener("click", function() {
-					this.classList.toggle("active");	
-					var panel = this.nextElementSibling;
-					if (panel.style.display === "block") {
-						panel.style.display = "none";
-					} else {
-						panel.style.display = "block";
-					}
-				});
-			}
-		</script>
+		<script src="../JS/course-data.js"></script>
+		<script src="../JS/course.js"></script>
 	</body>
 </html>

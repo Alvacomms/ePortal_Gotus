@@ -76,3 +76,23 @@
     display: inline-block;
     margin-top: 5px;
 }
+.login > .logo .brand {
+    display: block;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.nav-bar .logo {
+    margin: 0;
+}
+.login > .logo a {
+    text-decoration: none;
+}
+.content .create-account {
+    clear: both;
+    margin-top: 0;
+    position: relative;
+    top: 20px;
+    margin-bottom: 20px;
+}
