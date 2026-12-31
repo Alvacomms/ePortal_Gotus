@@ -9,7 +9,7 @@ Con Docker Desktop (o Docker Engine con Compose) instalado, desde la carpeta del
 docker compose up -d --build
 ```
 
-Abre http://localhost:8080. Para detenerlo:
+Abre http://localhost:8090. Si ese puerto está ocupado, elige otro creando un archivo `.env` con `PORT=8095`. Para detenerlo:
 
 ```bash
 docker compose down
