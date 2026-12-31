@@ -30,9 +30,11 @@
 		<div class="page-container">
 			<h2 class="course-name" id="course-name"></h2>
 			<div class="course-layout">
-				<div class="video-card">
+				<div>
+				<div class="video-card" id="video-card">
 					<h3 id="topic-title"></h3>
 					<div id="player"></div>
+					<button type="button" id="video-seen" class="quiz-button" hidden>Ya vi este video</button>
 					<form id="video-form">
 						<input id="video-url" type="text" placeholder="Pega el enlace de YouTube, Vimeo o MP4" aria-label="Enlace del video">
 						<button type="submit">Agregar video</button>
@@ -40,6 +42,8 @@
 					</form>
 					<p id="video-message" role="status"></p>
 					<p class="hint">El enlace que agregues aquí se guarda solo en este navegador. Para que lo vean los estudiantes, hay que publicarlo en JS/course-data.js.</p>
+				</div>
+				<div class="video-card" id="quiz-card" hidden></div>
 				</div>
 				<div class="list-card">
 					<h3>Temario</h3>

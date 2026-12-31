@@ -80,3 +80,53 @@
 #topic-list .lesson button {
     padding: 10px 10px 10px 24px;
 }
+#topic-list .quiz-item button {
+    border-left: 5px solid rgb(0,135,201);
+    font-weight: bold;
+}
+#topic-list button.locked:not(.active):not(:hover) {
+    color: #777;
+}
+#quiz-card fieldset {
+    border: 1px solid #ddd;
+    margin: 0 0 16px;
+    padding: 14px;
+}
+#quiz-card legend {
+    font-weight: bold;
+}
+#quiz-card label {
+    display: block;
+    padding: 5px 0;
+    cursor: pointer;
+}
+.answer {
+    margin-top: 10px;
+    padding: 10px 14px;
+}
+.answer p {
+    margin: 6px 0 0;
+}
+.answer.right {
+    background-color: #e3f5e8;
+    color: #1d6b35;
+}
+.answer.wrong {
+    background-color: #fdeaea;
+    color: #9b2c2c;
+}
+.quiz-score {
+    font-size: 22px;
+    font-weight: bold;
+}
+.quiz-button {
+    cursor: pointer;
+    padding: 10px 24px;
+    margin-top: 6px;
+    border: none;
+    color: white;
+    background-color: rgb(0,135,201);
+}
+.quiz-button[hidden] {
+    display: none;
+}
