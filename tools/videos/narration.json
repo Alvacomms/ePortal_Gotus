@@ -1,0 +1,71 @@
+[
+	[
+		"Un circuito eléctrico es un camino cerrado por donde circula la corriente.",
+		"La fuente, en este caso una batería, entrega la energía: el voltaje que empuja las cargas.",
+		"Los conductores, o cables, llevan la corriente de un punto a otro.",
+		"La carga, que aquí es un bombillo, transforma la energía eléctrica en luz y calor.",
+		"El interruptor abre o cierra el camino. Con el circuito abierto, no circula corriente.",
+		"Con el circuito cerrado, la corriente sale del polo positivo, recorre el circuito, y regresa al polo negativo.",
+		"En resumen: un circuito básico tiene fuente, conductores, carga y control."
+	],
+	[
+		"La corriente es el movimiento de cargas eléctricas. Puede ser de dos tipos.",
+		"En la corriente directa, o de ce, las cargas avanzan siempre en el mismo sentido.",
+		"Son fuentes de corriente directa las baterías, los paneles solares y los cargadores de celular.",
+		"En la corriente alterna, o a ce, las cargas cambian de sentido periódicamente.",
+		"La corriente alterna llega por los tomacorrientes, a cincuenta o sesenta hercios según el país. Sesenta hercios son sesenta ciclos completos en cada segundo.",
+		"La corriente alterna se transforma fácilmente para transportarla a larga distancia. Los equipos electrónicos la convierten en corriente directa con un rectificador.",
+		"Precaución: el voltaje de un tomacorriente puede causar la muerte."
+	],
+	[
+		"La ley de Ohm relaciona el voltaje, la corriente y la resistencia.",
+		"El voltaje es el empuje, y se mide en voltios. La corriente es el flujo, y se mide en amperios. La resistencia es la oposición al flujo, y se mide en ohmios.",
+		"Voltaje es igual a corriente por resistencia. Corriente es igual a voltaje entre resistencia. Resistencia es igual a voltaje entre corriente.",
+		"Ejemplo: doce voltios sobre seis ohmios producen una corriente de dos amperios.",
+		"Si duplicamos la resistencia a doce ohmios, la corriente baja a un amperio.",
+		"Si duplicamos el voltaje a veinticuatro voltios, con seis ohmios, la corriente sube a cuatro amperios.",
+		"A más voltaje, más corriente. A más resistencia, menos corriente."
+	],
+	[
+		"La protoboard permite armar circuitos sin soldar.",
+		"Los rieles laterales, positivo y negativo, están unidos a lo largo. En el centro, cada columna de cinco agujeros está unida.",
+		"Con la fuente desconectada, coloca la resistencia de cuatrocientos setenta ohmios. Ella protege al led limitando la corriente.",
+		"Coloca el led respetando la polaridad: la pata larga, o ánodo, va hacia el positivo.",
+		"Une con cables, en este orden: positivo, resistencia, led y negativo.",
+		"Revisa las conexiones y que no haya cortocircuitos. Luego conecta la batería de nueve voltios.",
+		"El led enciende. La corriente es de unos quince miliamperios: nueve voltios menos dos del led, entre cuatrocientos setenta ohmios."
+	],
+	[
+		"El multímetro mide voltaje, corriente y resistencia. La punta negra va en com. La punta roja, según lo que se va a medir.",
+		"Para medir voltaje, selecciona voltios, en directa o alterna, y conecta en paralelo, tocando los dos extremos del elemento.",
+		"Para medir corriente, pasa la punta roja a miliamperios o amperios, abre el circuito, y conecta el medidor en serie.",
+		"¡Nunca midas corriente en paralelo con la fuente! Se produce un cortocircuito.",
+		"Para medir resistencia, selecciona ohmios, con el circuito sin energía y el componente separado.",
+		"Si no conoces el valor, comienza por la escala más alta."
+	],
+	[
+		"En un circuito en serie, los elementos van uno detrás de otro: hay un solo camino.",
+		"La corriente es la misma en todos, y el voltaje se reparte. La resistencia total es la suma: cien más cien, doscientos ohmios.",
+		"En serie, si un bombillo se daña, todos se apagan.",
+		"En un circuito en paralelo, cada elemento tiene su propio camino.",
+		"El voltaje es el mismo en cada rama, y la corriente se reparte. El inverso de la resistencia total es la suma de los inversos. Con dos resistencias de cien ohmios, el total es cincuenta ohmios.",
+		"En paralelo, si un bombillo se daña, los demás siguen encendidos. Así se conectan las luces de una casa."
+	],
+	[
+		"Un capacitor almacena energía en un campo eléctrico, entre dos placas. Su capacidad se mide en faradios.",
+		"En un circuito erre ce, la resistencia limita la corriente de carga.",
+		"La constante de tiempo, tau, es igual a la resistencia por la capacidad. Por ejemplo, diez kilo ohmios por cien microfaradios es un segundo.",
+		"Al cargar, en una constante de tiempo alcanza el sesenta y tres por ciento del voltaje de la fuente. En cinco, está prácticamente cargado.",
+		"Al descargar, en una constante de tiempo le queda el treinta y siete por ciento de su voltaje.",
+		"Se usa en temporizadores, filtros y fuentes de alimentación. Respeta la polaridad de los capacitores electrolíticos."
+	],
+	[
+		"El osciloscopio muestra cómo cambia el voltaje en el tiempo.",
+		"El eje vertical es el voltaje, en voltios por división. El eje horizontal es el tiempo, en segundos por división.",
+		"Conecta la pinza a la tierra del circuito, y la punta a la señal. Verifica que la sonda y el equipo coincidan: por uno, o por diez.",
+		"El disparo, o tríguer, mantiene estable la imagen de la señal.",
+		"La amplitud pico a pico es de cuatro divisiones por un voltio: cuatro voltios.",
+		"El período es de cuatro divisiones por cinco milisegundos: veinte milisegundos. La frecuencia es uno entre el período: cincuenta hercios.",
+		"No midas la red eléctrica sin un equipo y una sonda adecuados para ello."
+	]
+]

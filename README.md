@@ -17,8 +17,9 @@ docker compose down
 
 ## Videos animados del Tema 1
 
-Los videos de `Video/` se generan con `tools/videos/` (requiere Node, Playwright y ffmpeg):
+Los videos de `Video/` se generan con `tools/videos/` (requiere Node, Playwright, ffmpeg y, para la voz, Python):
 
 ```bash
+python tools/videos/narrate.py MODEL.onnx VOICE.bin   # voz (ver instrucciones dentro del archivo)
 node tools/videos/render.js
 ```

@@ -225,7 +225,7 @@ LESSONS.push({
 	draw: function (step, p, t) {
 		// One second of video equals one time constant while charging or discharging.
 		var discharge = step === 4;
-		var secs = step === 3 || step === 4 ? Math.max(0, p * 12 - 2) : (step >= 5 ? 5 : 0);
+		var secs = step === 3 || step === 4 ? Math.max(0, p * this.steps[step][1] - 2) : (step >= 5 ? 5 : 0);
 		var tau = Math.min(5, step === 5 ? 5 : secs);
 		var level = discharge ? Math.exp(-tau) : 1 - Math.exp(-tau);
 		line([[130, 180], [280, 180]]); line([[390, 180], [480, 180], [480, 300]]); line([[480, 340], [480, 460], [130, 460], [130, 180]]);

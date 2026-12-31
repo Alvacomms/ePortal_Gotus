@@ -1,4 +1,5 @@
 // Renders each lesson to ../../Video/tema1-N.mp4. Needs Playwright and ffmpeg.
+// Narration is added when ./audio exists (see narrate.py); without it the videos are silent.
 // Usage: node render.js            (all lessons)
 //        node render.js 3          (only lesson 3)
 //        node render.js --stills DIR   (one PNG per step, for review)
@@ -14,7 +15,14 @@ const FPS = 20;
 	await page.setContent('<canvas width="1280" height="720"></canvas>');
 	for (const file of ['engine.js', 'lessons.js']) await page.addScriptTag({ path: path.join(__dirname, file) });
 	await page.evaluate(() => { ctx = document.querySelector('canvas').getContext('2d'); });
-	const durations = await page.evaluate(() => LESSONS.map(l => l.steps.map(s => s[1])));
+	// Stretch any step whose narration is longer than its planned time.
+	const audio = path.join(__dirname, 'audio');
+	const lengthsFile = path.join(audio, 'lengths.json');
+	const speech = fs.existsSync(lengthsFile) ? JSON.parse(fs.readFileSync(lengthsFile)) : null;
+	const durations = await page.evaluate((speech) => LESSONS.map((l, i) => {
+		if (speech && speech[i].length !== l.steps.length) throw new Error('narration.json does not match lesson ' + (i + 1));
+		return l.steps.map((s, n) => (s[1] = speech ? Math.max(s[1], Math.ceil(speech[i][n] + 1.5)) : s[1]));
+	}), speech);
 	const draw = (i, t, type) => page.evaluate(([i, t, type]) => {
 		frame(i, t);
 		return document.querySelector('canvas').toDataURL(type, 0.92).split(',')[1];
@@ -37,7 +45,21 @@ const FPS = 20;
 			continue;
 		}
 		const seconds = durations[i].reduce((a, b) => a + b, 0);
-		const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+		// Each narration clip starts half a second after its step appears.
+		const inputs = [];
+		const filters = [];
+		if (speech) {
+			let start = 0;
+			durations[i].forEach((d, s) => {
+				inputs.push('-i', path.join(audio, `l${i + 1}s${s + 1}.wav`));
+				filters.push(`[${s + 1}:a]adelay=${start * 1000 + 500}:all=1[a${s}]`);
+				start += d;
+			});
+			const mix = durations[i].map((d, s) => `[a${s}]`).join('');
+			filters.push(`${mix}amix=inputs=${durations[i].length}:normalize=0,apad[a]`);
+		}
+		const sound = speech ? ['-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '96k', '-shortest'] : [];
+		const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', ...inputs, ...sound,
 			'-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
 			path.join(out, `tema1-${i + 1}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
 		for (let n = 0; n < seconds * FPS; n++) {
