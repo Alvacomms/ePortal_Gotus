@@ -8,7 +8,24 @@
 	var message = document.getElementById('video-message');
 	var removeButton = document.getElementById('video-remove');
 
-	function key(i) { return 'gotus-video-tema-' + (i + 1); }
+	// One entry per video: a topic without lessons is its own entry.
+	var entries = [];
+	COURSE.topics.forEach(function (topic, t) {
+		var name = 'Tema ' + (t + 1);
+		(topic.lessons || [topic]).forEach(function (lesson, n) {
+			var id = topic.lessons ? (t + 1) + '.' + (n + 1) : String(t + 1);
+			entries.push({
+				id: id,
+				label: (topic.lessons ? id : name + ':') + ' ' + lesson.title,
+				heading: 'Tema ' + id + ': ' + lesson.title,
+				video: lesson.video,
+				group: topic.lessons && n === 0 ? name + ': ' + topic.title : ''
+			});
+		});
+	});
+	var buttons = [];
+
+	function key(i) { return 'gotus-video-tema-' + entries[i].id; }
 
 	// A link saved in this browser takes precedence over the published one.
 	function localVideo(i) {
@@ -27,10 +44,10 @@
 
 	function show(i) {
 		current = i;
-		var topic = COURSE.topics[i];
+		var topic = entries[i];
 		var local = localVideo(i);
 		var video = parse(local || topic.video);
-		title.textContent = 'Tema ' + (i + 1) + ': ' + topic.title;
+		title.textContent = topic.heading;
 		player.textContent = '';
 		if (video) {
 			var el = document.createElement(video.tag);
@@ -44,16 +61,24 @@
 		input.value = local;
 		message.textContent = local ? 'Video guardado solo en este navegador.' : '';
 		removeButton.hidden = !local;
-		Array.prototype.forEach.call(list.children, function (item, n) {
-			item.firstChild.classList.toggle('active', n === i);
+		buttons.forEach(function (button, n) {
+			button.classList.toggle('active', n === i);
 		});
 	}
 
-	COURSE.topics.forEach(function (topic, i) {
+	entries.forEach(function (entry, i) {
+		if (entry.group) {
+			var heading = document.createElement('li');
+			heading.className = 'topic-group';
+			heading.textContent = entry.group;
+			list.appendChild(heading);
+		}
 		var item = document.createElement('li');
+		if (entry.id.indexOf('.') > 0) item.className = 'lesson';
 		var button = document.createElement('button');
 		button.type = 'button';
-		button.textContent = 'Tema ' + (i + 1) + ': ' + topic.title;
+		button.textContent = entry.label;
+		buttons.push(button);
 		button.addEventListener('click', function () { show(i); });
 		item.appendChild(button);
 		list.appendChild(item);

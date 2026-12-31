@@ -73,3 +73,10 @@
     background-color: #364150;
     color: white;
 }
+.topic-group {
+    font-weight: bold;
+    padding: 10px 0;
+}
+#topic-list .lesson button {
+    padding: 10px 10px 10px 24px;
+}
