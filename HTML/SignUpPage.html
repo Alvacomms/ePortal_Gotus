@@ -6,28 +6,27 @@
 	</head>
 	<body class="login">
 		<div class="logo">
-			<a href="">
-				<img src="..\Image\logoo.png"/>
+			<a href="HomePage.html">
+				<img src="../Image/logoo.png"/>
 			</a> 
 		</div>
 		<div class="content">
 			<form class="login-form" action="HomePage.html" >
 				<h3 class="form-title">Sign Up</h3>
 				<p style="color:#8290a3;">Enter your personal details below:</p>
-				<input class="form-control" type="text" placeholder="First Name" name="firstName">								
-				<input class="form-control" type="text" placeholder="Last Name" name="lastName">
-				<input class="form-control" type="email" placeholder="Email/Username" name="email">
-				<input class="form-control" type="password" placeholder="Password" name="password">
-				<input class="form-control" type="password" placeholder="Re-type Your Password" name="retypedPassword">
+				<input class="form-control" type="text" placeholder="First Name" name="firstName" required>								
+				<input class="form-control" type="text" placeholder="Last Name" name="lastName" required>
+				<input class="form-control" type="email" placeholder="Email/Username" name="email" required>
+				<input class="form-control" type="password" id="password" placeholder="Password" autocomplete="new-password" required>
+				<input class="form-control" type="password" id="retypedPassword" placeholder="Re-type Your Password" autocomplete="new-password" required>
 				<div class="form-actions">
-					<input type="checkbox" id ="rememberMe" name="rememberMe">
-					<label style="color: #8290a3;" for="rememberMe">
+					<input type="checkbox" id="acceptTerms" name="acceptTerms" required>
+					<label style="color: #8290a3;" for="acceptTerms">
 						By signing up, you agree to our 
 						<span style="color:rgb(0,135,201);">
 							<a href="#terms" style="text-decoration:none;">Terms </a>
 						</span>
 						and
-						<span>
 						<span style="color:rgb(0,135,201);">
 							<a href="#privacyPolicy" style="text-decoration:none;">Privacy Policy &nbsp;</a>
 						</span>
@@ -36,10 +35,19 @@
 				</div>
 				<div class="create-account">
 				<p>
-					<a href="HomePage.html">SIGN UP</a>
+					<button type="submit">SIGN UP</button>
 					</p>
 				</div>
 			</form>
 		</div>
+		<script>
+			var password = document.getElementById('password');
+			var retyped = document.getElementById('retypedPassword');
+			function checkPasswords() {
+				retyped.setCustomValidity(password.value === retyped.value ? '' : 'Passwords do not match');
+			}
+			password.addEventListener('input', checkPasswords);
+			retyped.addEventListener('input', checkPasswords);
+		</script>
 	</body>
 </html>
